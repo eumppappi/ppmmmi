@@ -1,0 +1,909 @@
+/*
+Theme Name: PPM MMI - Museum Musik Indonesia
+Description: Tema website Museum Musik Indonesia (MMI) Malang. Projek UAS Pengembangan Produk Multimedia.
+Version: 1.0
+Author: (isi namamu)
+Text Domain: mmi
+*/
+
+/* ==========================================================================
+   STYLE.CSS — Website Museum Musik Indonesia (MMI) Malang
+   Daftar isi:
+   1. Variabel warna & ukuran   6. Kartu & galeri
+   2. Reset & dasar halaman     7. Form & tombol
+   3. Layout (pembungkus)       8. Pesan (error / sukses)
+   4. Header & navigasi         9. Media (gambar, audio, video)
+   5. Hero (banner beranda)    10. Infografis (bar)
+                               11. Footer
+                               12. Responsif (HP & tablet)
+   ========================================================================== */
+
+
+/* 1. VARIABEL WARNA & UKURAN
+   Palet: old lace, mustard, cg red, dark cerulean (sesuai referensi).
+   Ubah warna cukup di sini, seluruh halaman ikut berubah.
+   -------------------------------------------------------------------------- */
+:root {
+  --lace:     #fdf4e3;   /* latar halaman */
+  --mustard:  #feb21a;   /* aksen: tombol, garis, highlight */
+  --red:      #ed3f27;   /* aksen: hover, error, penekanan */
+  --cerulean: #134686;   /* warna utama: judul, header, teks */
+  --white:    #ffffff;   /* latar kartu */
+  --border:   #ecdcb8;   /* garis tipis pada kartu */
+  --muted:    #5d6b82;   /* teks keterangan */
+
+  --radius:   12px;      /* kelengkapan sudut membulat */
+  --shadow:   0 2px 8px rgba(19, 70, 134, .12);
+}
+
+
+/* 2. RESET & DASAR HALAMAN
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;          
+  display: flex;              
+  flex-direction: column;
+  overflow-x: clip;  
+  font-family: Georgia, serif;
+  background: var(--lace);
+  color: var(--cerulean);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: var(--cerulean);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--red);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+
+/* 3. LAYOUT (PEMBUNGKUS)
+   .wrap = membatasi lebar isi agar rapi di layar besar
+   -------------------------------------------------------------------------- */
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+main.wrap {
+  flex: 1;                    
+  width: 100%;
+  padding: 24px 16px;         
+}
+
+
+/* 4. HEADER & NAVIGASI
+   .top  = bar atas      .logo = gambar logo MMI
+   nav a = menu          .on   = menu halaman aktif
+   -------------------------------------------------------------------------- */
+.top {
+  position: sticky;           
+  top: 0;
+  z-index: 100;               
+  flex-shrink: 0;             
+  background: var(--white);   
+  border-bottom: 4px solid var(--mustard);
+  box-shadow: var(--shadow);
+}
+
+.top .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.logo img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+nav a {
+  color: var(--cerulean);
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 16px;
+  padding: 4px 2px;
+}
+
+nav a:hover,
+nav a.on {
+  color: var(--red);
+  border-bottom: 3px solid var(--mustard);
+}
+
+nav a.out {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+
+/* 5. HERO (BANNER BERANDA)
+   -------------------------------------------------------------------------- */
+.hero {
+  width: 100vw;                              
+  margin: -24px 0 24px calc(50% - 50vw);     
+  padding: 110px 16px;
+  text-align: center;
+  color: var(--lace);
+  background:
+    linear-gradient(rgba(19, 70, 134, .72), rgba(19, 70, 134, .72)),
+    url('assets/img/background.jpg') center / cover no-repeat;
+  border-bottom: 6px solid var(--mustard);
+}
+
+.hero h1 {
+  color: var(--mustard);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+
+/* 6. KARTU & GALERI
+   .grid = susunan kartu otomatis (menyesuaikan lebar layar)
+   .card = kotak konten putih
+   -------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: block;
+  background: var(--white);
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--mustard);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--cerulean);
+  text-decoration: none;
+}
+
+a.card:hover {               /* kartu yang bisa diklik */
+  border-top-color: var(--red);
+  transform: translateY(-2px);
+}
+
+figure {
+  margin: 0;
+}
+
+.narrow {                    /* kartu sempit untuk form login/daftar */
+  max-width: 460px;
+  margin: 20px auto;
+}
+
+
+/* 7. FORM & TOMBOL
+   -------------------------------------------------------------------------- */
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  font-family: inherit;
+  color: var(--cerulean);
+  background: var(--lace);
+  border: 1px solid var(--cerulean);
+  border-radius: 6px;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid var(--mustard);
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-weight: bold;
+  color: var(--cerulean);
+  background: var(--mustard);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+
+/* 8. PESAN (ERROR / SUKSES)
+   .err   = pesan validasi di bawah field
+   .alert = kotak pemberitahuan (.good sukses, .bad gagal)
+   -------------------------------------------------------------------------- */
+.err {
+  display: block;
+  color: var(--red);
+  font-weight: normal;
+  font-size: .9rem;
+}
+
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.good {
+  background: #e3f3e6;
+  border-left: 5px solid #2e8b4a;
+}
+
+.bad {
+  background: #fde4e0;
+  border-left: 5px solid var(--red);
+}
+
+
+/* 9. MEDIA (GAMBAR, AUDIO, VIDEO)
+   -------------------------------------------------------------------------- */
+.card img,
+video {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+
+audio {
+  width: 100%;
+}
+
+
+/* 10. INFOGRAFIS (BAR)
+   Tiap baris: label | batang | persen
+   -------------------------------------------------------------------------- */
+.bar {
+  display: grid;
+  grid-template-columns: 130px 1fr 45px;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.bar div {                   /* wadah batang */
+  height: 18px;
+  overflow: hidden;
+  background: var(--lace);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.bar i {                     /* isi batang (lebar diatur dari PHP) */
+  display: block;
+  height: 100%;
+  background: var(--mustard);
+}
+
+
+/* 11. FOOTER
+   -------------------------------------------------------------------------- */
+footer {
+  padding: 20px;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--lace);
+  background: var(--cerulean);
+  border-top: 4px solid var(--mustard);
+}
+
+
+/* 12. RESPONSIF (HP & TABLET)
+   Aturan di bawah hanya aktif jika lebar layar <= 640px
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .logo img {
+    height: 52px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 4px 12px 0 0;
+  }
+
+  .bar {
+    grid-template-columns: 100px 1fr 40px;
+  }
+}
+
+
+/* 13. HALAMAN TENTANG MMI
+   .judul-tengah = judul halaman rata tengah
+   .slider       = slider foto berputar (foto aktif di tengah, tetangga kiri & kanan terlihat)
+   .slide        = satu foto + penjelasan. Kelas yang diatur JavaScript:
+                   .aktif (tengah) | .kiri | .kanan | selain itu tersembunyi
+   .tentang-grid = isi teks (sejarah, visi misi, dst.) rata tengah
+   -------------------------------------------------------------------------- */
+.judul-tengah {
+  text-align: center;
+}
+
+.slider {
+  --w: min(560px, 33vw);             /* lebar foto tengah: maksimal 560px, mengecil di layar kecil */
+  width: 100vw;                      /* slider selebar layar penuh agar foto samping muat utuh */
+  margin: 0 0 48px calc(50% - 50vw);
+}
+
+.slider-track {
+  position: relative;
+  height: calc(var(--w) * 0.667 + 70px);
+  overflow: hidden;
+}
+
+.slide {
+  --d: 0;                            /* posisi relatif terhadap foto aktif (diatur JS) */
+  --s: .85;                          /* skala: foto samping sedikit lebih kecil */
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: var(--w);                   /* lebar tiap foto */
+  margin: 0;
+  opacity: 0;                        /* foto yang jauh tidak terlihat */
+  cursor: pointer;
+  pointer-events: none;
+  transform: translateX(calc(-50% + var(--d) * (100% + 20px))) scale(var(--s));
+  transition: transform .5s ease, opacity .5s ease;
+}
+
+.slide.kiri,
+.slide.kanan {
+  opacity: .45;                      /* foto samping diredupkan */
+  pointer-events: auto;              /* bisa diklik untuk pindah */
+}
+
+.slide.aktif {
+  --s: 1;
+  opacity: 1;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border-bottom: 5px solid var(--mustard);
+}
+
+.slide figcaption {
+  padding: 14px 4px 0;
+  text-align: center;
+  opacity: 0;                        /* keterangan hanya tampil di foto tengah */
+  transition: opacity .4s;
+}
+
+.slide.aktif figcaption {
+  opacity: 1;
+}
+
+.slide figcaption h3 {
+  margin: 0 0 4px;
+}
+
+.slide figcaption p {
+  margin: 0;
+}
+
+.slider-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.slider-nav .btn {
+  padding: 6px 18px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.slider-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.slider-cta .btn {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+.tentang-grid {
+  display: grid;
+  gap: 44px;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tentang-grid h2 {
+  margin-top: 0;
+}
+
+.tentang-grid h2::after {            /* garis mustard kecil di bawah judul bagian */
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 8px auto 0;
+  background: var(--mustard);
+  border-radius: 4px;
+}
+
+.tentang-grid ul {
+  padding: 0;
+  list-style: none;
+}
+
+.tentang-grid li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 640px) {
+  .slider {
+    --w: 58vw;                       /* di HP foto tengah lebih besar, foto samping mengintip di tepi layar */
+  }
+}
+
+/* 14. TOMBOL & PESAN TAMBAHAN
+   .btn-nav   = tombol "Daftar" di menu (pengunjung belum login)
+   .btn-garis = tombol bergaris di hero (tombol kedua)
+   .info      = kotak pesan informasi (bukan error)
+   -------------------------------------------------------------------------- */
+nav a.btn-nav {
+  padding: 6px 16px;
+  color: var(--cerulean);
+  background: var(--mustard);
+  border-radius: 6px;
+  border-bottom: 0;
+}
+
+nav a.btn-nav:hover {
+  color: var(--white);
+  background: var(--red);
+  border-bottom: 0;
+}
+
+.btn-garis {
+  margin-left: 8px;
+  color: var(--lace);
+  background: transparent;
+  border: 2px solid var(--lace);
+}
+
+.btn-garis:hover {
+  color: var(--cerulean);
+  background: var(--lace);
+}
+
+.info {
+  background: #fff3d6;
+  border-left: 5px solid var(--mustard);
+}
+
+
+/* 15. KOLEKSI (KELOMPOK, DAFTAR ISI, DETAIL)
+   .kat          = kartu kelompok koleksi (alat musik, album, dst.)
+   .koleksi-item = kartu satu koleksi     .tanpa-foto = pengganti jika foto belum ada
+   .detail       = halaman detail (foto kiri, keterangan kanan)
+   -------------------------------------------------------------------------- */
+.kat {
+  text-align: center;
+}
+
+.kat .ikon {
+  display: block;
+  font-size: 2.6rem;
+}
+
+.koleksi-item img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.koleksi-item small {
+  font-weight: bold;
+  color: var(--red);
+}
+
+.tanpa-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
+  font-size: 3rem;
+  background: var(--lace);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.detail img,
+.detail .tanpa-foto {
+  display: flex;
+  width: 100%;
+  border-radius: var(--radius);
+  border-bottom: 5px solid var(--mustard);
+}
+
+.detail img {
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 14px;
+  font-size: .85rem;
+  font-weight: bold;
+  background: var(--mustard);
+  border-radius: 20px;
+}
+
+.info-list {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+}
+
+.info-list dt {
+  font-weight: bold;
+}
+
+.info-list dd {
+  margin: 0;
+}
+
+
+/* 16. GRAFIS VISUAL (INFOGRAFIS)
+   .grafik = grafik area bertumpuk (SVG)    .legenda = keterangan warna
+   .tabel-grafik = tabel rincian per minggu
+   -------------------------------------------------------------------------- */
+.grafik {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grafik .garis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.grafik .label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: Georgia, serif;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 10px;
+}
+
+.legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legenda i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.tabel-grafik {
+  overflow-x: auto;
+}
+
+.tabel-grafik table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabel-grafik th,
+.tabel-grafik td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 17. MENU DROPDOWN DI HP & TABLET
+   .menu-tombol  = tombol ☰ (hanya tampil di layar kecil, di pojok kanan atas)
+   #menu-utama   = daftar menu; di layar kecil turun ke bawah saat tombol diklik (.terbuka)
+   -------------------------------------------------------------------------- */
+.menu-tombol {
+  display: none;                       /* di laptop tombol disembunyikan */
+}
+
+@media (max-width: 900px) {
+  .top .wrap {
+    flex-wrap: nowrap;                 /* logo di kiri, tombol di kanan */
+  }
+
+  .menu-tombol {
+    display: block;
+    margin-left: auto;                 /* dorong tombol ke pojok kanan */
+    padding: 6px 14px;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--cerulean);
+    background: var(--mustard);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #menu-utama {
+    display: none;                     /* tertutup secara default */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 6px 16px 14px;
+    background: var(--white);
+    border-bottom: 4px solid var(--mustard);
+    box-shadow: var(--shadow);
+  }
+
+  #menu-utama.terbuka {
+    display: block;                    /* terbuka saat tombol diklik */
+  }
+
+  #menu-utama a {
+    display: block;
+    margin: 0;
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #menu-utama a:hover,
+  #menu-utama a.on {                   /* menu aktif ditandai garis mustard di kiri */
+    padding-left: 12px;
+    border-bottom: 1px solid var(--border);
+    border-left: 4px solid var(--mustard);
+  }
+
+  #menu-utama a.btn-nav {              /* tombol Daftar (pengunjung belum login) */
+    margin-top: 10px;
+    text-align: center;
+    border: 0;
+  }
+
+  .hero {
+    padding: 64px 16px;                /* hero lebih ringkas di HP */
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+}
+
+
+/* 18. PEMUTAR AUDIO KOLEKSI (halaman detail koleksi)
+   -------------------------------------------------------------------------- */
+.baris-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kotak-audio {
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--mustard);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.label-audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: .9rem;
+  font-weight: bold;
+  color: var(--cerulean);
+}
+
+.kotak-audio audio {
+  display: block;
+  width: 100%;
+  height: 38px;
+  border-radius: 20px;
+  outline: none;
+}
+
+/* Mempercantik warna batang pemutar audio di Chrome/Edge */
+.kotak-audio audio::-webkit-media-controls-panel {
+  background-color: var(--lace);
+}
+
+.kotak-audio audio::-webkit-media-controls-play-button,
+.kotak-audio audio::-webkit-media-controls-mute-button {
+  background-color: var(--mustard);
+  border-radius: 50%;
+}
+
+
+
+
+
+/* 19. NAVBAR (bar atas biru + navbar putih + menu pill)
+   .topbar        = bar tipis di atas (slogan & akun pengunjung)
+   .navbar        = baris utama: logo + menu
+   nav a / .on    = menu berbentuk pill; .on = halaman aktif
+   -------------------------------------------------------------------------- */
+.top {
+  background: var(--white);
+  border-bottom: 4px solid var(--mustard);
+  box-shadow: var(--shadow);
+}
+
+/* bar atas */
+.topbar {
+  font-size: .85rem;
+  color: var(--lace);
+  background: var(--cerulean);
+}
+
+.topbar .wrap {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.topbar-teks {
+  letter-spacing: .3px;
+  opacity: .9;
+}
+
+.topbar-akun {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-akun a {
+  font-weight: bold;
+  color: var(--lace);
+  text-decoration: none;
+}
+
+.topbar-akun a:hover {
+  color: var(--mustard);
+}
+
+.topbar-akun .topbar-daftar {
+  padding: 2px 14px;
+  color: var(--cerulean);
+  background: var(--mustard);
+  border-radius: 20px;
+}
+
+.topbar-akun .topbar-daftar:hover {
+  color: var(--white);
+  background: var(--red);
+}
+
+/* navbar utama */
+.top .navbar {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.top .logo {
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+
+.top .logo img {
+  display: block;
+  height: 56px;
+  mix-blend-mode: multiply;            /* latar putih logo melebur ke warna navbar, warna logo tetap asli */
+}
+
+.navbar nav a {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 8px 16px;
+  font-weight: bold;
+  color: var(--cerulean);
+  border-bottom: 0;
+  border-radius: 999px;
+  transition: background .2s, color .2s;
+}
+
+.navbar nav a:hover {
+  color: var(--red);
+  background: var(--lace);
+  border-bottom: 0;
+}
+
+.navbar nav a.on {
+  color: var(--cerulean);
+  background: var(--mustard);
+  border-bottom: 0;
+}
+
+.ikon-menu {
+  margin-right: 2px;
+}
+
+/* tampilan HP & tablet */
+@media (max-width: 900px) {
+  .topbar-teks {
+    display: none;                     /* di HP bar atas hanya berisi akun */
+  }
+
+  .topbar .wrap {
+    justify-content: flex-end;
+  }
+
+  .top .logo img {
+    height: 44px;
+  }
+
+  #menu-utama a {
+    color: var(--cerulean);
+    background: transparent;
+    border-radius: 0;
+  }
+
+  #menu-utama a:hover,
+  #menu-utama a.on {
+    color: var(--red);
+    background: var(--lace);
+  }
+}

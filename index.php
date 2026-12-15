@@ -1,0 +1,3 @@
+<?php
+// INDEX.PHP — satu pintu masuk. Memuat file di folder halaman/ sesuai alamat ?hal=...
+require get_theme_file_path('halaman/' . mmi_halaman() . '.php');
